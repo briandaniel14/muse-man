@@ -6,7 +6,7 @@ struct CollectionsScreen: View {
 
     var body: some View {
         let collections = library.collections()
-        List(collections) { collection in
+        List(collections, id: \.id.uri) { collection in
             NavigationLink(value: collection) {
                 CollectionRow(collection: collection)
             }

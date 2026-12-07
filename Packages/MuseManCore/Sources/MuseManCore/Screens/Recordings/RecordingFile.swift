@@ -50,5 +50,6 @@ public struct RecordingFile: Transferable {
             try file.audio.write(to: url)
             return SentTransferredFile(url)
         }
+        .suggestedFileName(\.fileName)
     }
 }

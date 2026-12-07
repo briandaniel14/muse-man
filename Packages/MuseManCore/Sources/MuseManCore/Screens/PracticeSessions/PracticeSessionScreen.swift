@@ -134,6 +134,7 @@ struct PracticeSessionHero: View {
                 HeroDetail(label: "Note", systemImage: "note.text") {
                     HeroTextField(label: "Note", placeholder: "Optional", text: $session.note, axis: .vertical)
                         .lineLimit(2...)
+                        .returnInsertsNewline()
                 }
             }
         } artwork: { size in

@@ -132,6 +132,7 @@ struct CollectionHero: View {
                         axis: .vertical,
                     )
                     .lineLimit(2...)
+                    .returnInsertsNewline()
                 }
             }
         } artwork: { size in

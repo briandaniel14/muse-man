@@ -30,7 +30,7 @@ struct PracticeSessionList: View {
     @Binding var openedSession: PracticeSession?
 
     var body: some View {
-        List(sessions) { session in
+        List(sessions, id: \.id.uri) { session in
             Button {
                 openedSession = session
             } label: {

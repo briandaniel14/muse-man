@@ -17,7 +17,7 @@ struct DuePartList: View {
     let parts: [Part]
 
     var body: some View {
-        List(parts) { part in
+        List(parts, id: \.id.uri) { part in
             NavigationLink(value: part) {
                 DuePartRow(part: part)
             }

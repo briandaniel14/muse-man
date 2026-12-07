@@ -96,6 +96,7 @@ struct SessionFields: View {
             FieldRow(label: "Note") {
                 TextField("Optional", text: $details.note, axis: .vertical)
                     .lineLimit(2...)
+                    .returnInsertsNewline()
             }
         }
         .textFieldStyle(.plain)

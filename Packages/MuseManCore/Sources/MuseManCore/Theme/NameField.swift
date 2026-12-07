@@ -9,6 +9,7 @@ struct NameField: View {
     var body: some View {
         TextField(label, text: $name, prompt: Text("Untitled").foregroundStyle(Theme.fadedInk))
             .textFieldStyle(.plain)
+            .plainWhileEditing()
             .onChange(of: savedName, initial: true) {
                 if name.trimmedName != savedName {
                     name = savedName ?? ""
@@ -19,5 +20,17 @@ struct NameField: View {
                     rename(name)
                 }
             }
+    }
+}
+
+private extension View {
+    func plainWhileEditing() -> some View {
+        #if os(macOS)
+            onReceive(NotificationCenter.default.publisher(for: NSControl.textDidBeginEditingNotification)) { note in
+                (note.userInfo?["NSFieldEditor"] as? NSTextView)?.drawsBackground = false
+            }
+        #else
+            self
+        #endif
     }
 }

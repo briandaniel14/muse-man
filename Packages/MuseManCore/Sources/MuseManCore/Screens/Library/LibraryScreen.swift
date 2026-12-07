@@ -35,7 +35,7 @@ struct SongList: View {
     let isSearching: Bool
 
     var body: some View {
-        List(songs) { song in
+        List(songs, id: \.id.uri) { song in
             NavigationLink(value: song) {
                 SongRow(song: song)
             }

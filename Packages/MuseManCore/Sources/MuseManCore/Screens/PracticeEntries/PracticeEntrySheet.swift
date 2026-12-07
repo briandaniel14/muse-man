@@ -82,6 +82,7 @@ struct PracticeEntryFields: View {
                 TextField("Optional", text: $entry.note, axis: .vertical)
                     .textFieldStyle(.plain)
                     .lineLimit(2...)
+                    .returnInsertsNewline()
             }
             FieldRow(label: "Recording") {
                 EntryRecordingField(recording: entry.recording, partID: entry.part?.id) { recording in

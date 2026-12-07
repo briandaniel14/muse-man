@@ -54,6 +54,7 @@ struct DraftEntryRow: View {
             }
             TextField("Note, optional", text: $entry.note, axis: .vertical)
                 .textFieldStyle(.plain)
+                .returnInsertsNewline()
             EntryRecordingField(recording: entry.recording, partID: entry.part.id) { recording in
                 draftAudio = entry.replaceRecording(with: recording)
             } onCapture: { audio, date in

@@ -70,6 +70,7 @@ struct PartHero: View {
                         axis: .vertical,
                     )
                     .lineLimit(2...)
+                    .returnInsertsNewline()
                 }
             }
         }
