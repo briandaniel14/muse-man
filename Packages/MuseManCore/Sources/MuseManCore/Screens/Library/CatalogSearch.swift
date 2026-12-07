@@ -59,6 +59,20 @@ struct CatalogSongRow: View {
     let song: CatalogSong
 
     var body: some View {
+        HStack {
+            CatalogSongLabel(song: song)
+            Spacer()
+            Image(systemName: "plus")
+                .foregroundStyle(Theme.accent)
+        }
+        .padding(.vertical, 8)
+    }
+}
+
+struct CatalogSongLabel: View {
+    let song: CatalogSong
+
+    var body: some View {
         HStack(spacing: Theme.rowSpacing) {
             SongArtwork(url: song.thumbnailURL, size: Theme.rowArtworkSize)
             VStack(alignment: .leading, spacing: 2) {
@@ -70,10 +84,6 @@ struct CatalogSongRow: View {
                     .foregroundStyle(Theme.fadedInk)
             }
             .lineLimit(1)
-            Spacer()
-            Image(systemName: "plus")
-                .foregroundStyle(Theme.accent)
         }
-        .padding(.vertical, 8)
     }
 }

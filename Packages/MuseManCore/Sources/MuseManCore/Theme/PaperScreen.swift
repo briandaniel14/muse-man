@@ -90,7 +90,12 @@ struct PageHeading: ViewModifier {
     }
 }
 
+extension EnvironmentValues {
+    @Entry var isSidebarHidden = false
+}
+
 struct TitleBand: ViewModifier {
+    @Environment(\.isSidebarHidden) private var isSidebarHidden
     let title: String
     let isVisible: Bool
 
@@ -99,9 +104,8 @@ struct TitleBand: ViewModifier {
             content.overlay(alignment: .top) {
                 if isVisible {
                     GeometryReader { proxy in
-                        Text(title)
-                            .font(Theme.title)
-                            .foregroundStyle(Theme.bandInk)
+                        BandTitle(title: title)
+                            .opacity(isSidebarHidden ? 0 : 1)
                             .padding(.horizontal, Theme.margin)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .frame(height: proxy.safeAreaInsets.top)
@@ -111,9 +115,27 @@ struct TitleBand: ViewModifier {
                     .allowsHitTesting(false)
                 }
             }
+            .toolbar {
+                if isVisible, isSidebarHidden {
+                    ToolbarItem(placement: .navigation) {
+                        BandTitle(title: title)
+                    }
+                    .sharedBackgroundVisibility(.hidden)
+                }
+            }
         #else
             content
         #endif
+    }
+}
+
+struct BandTitle: View {
+    let title: String
+
+    var body: some View {
+        Text(title)
+            .font(Theme.title)
+            .foregroundStyle(Theme.bandInk)
     }
 }
 

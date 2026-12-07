@@ -72,9 +72,9 @@ struct PracticeSessionSummary: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline) {
-                PracticeSessionNameField(session: session)
+                Text(session.name?.trimmedName ?? "Untitled")
                     .font(Theme.body)
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(session.name?.trimmedName == nil ? Theme.fadedInk : Theme.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Text(session.startDate.formatted(date: .abbreviated, time: .shortened))
                     .font(Theme.caption)

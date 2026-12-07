@@ -82,15 +82,30 @@ struct SidebarShell: View {
     struct FlatSidebarShell: View {
         let destinations: [Destination]
         @Binding var selection: Destination
+        @SceneStorage("isSidebarVisible") private var isSidebarVisible = true
 
         var body: some View {
             HStack(spacing: 0) {
-                FlatSidebar(destinations: destinations, selection: $selection)
-                VerticalHairline()
+                if isSidebarVisible {
+                    FlatSidebar(destinations: destinations, selection: $selection)
+                        .transition(.move(edge: .leading))
+                    VerticalHairline()
+                }
                 NavigationStack {
                     DestinationScreen(destination: selection)
                 }
                 .id(selection)
+                .environment(\.isSidebarHidden, !isSidebarVisible)
+            }
+            .toolbar {
+                ToolbarItem(placement: .navigation) {
+                    Button("Toggle Sidebar", systemImage: "sidebar.left") {
+                        withAnimation(.default.speed(3)) {
+                            isSidebarVisible.toggle()
+                        }
+                    }
+                    .keyboardShortcut("s", modifiers: [.control, .command])
+                }
             }
             .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
         }
