@@ -18,7 +18,8 @@ struct TwoColumns<Leading: View, Trailing: View>: View {
             }
         }
         .padding(.horizontal, Theme.margin)
-        .padding(.vertical, 32)
+        .padding(.top, 16)
+        .padding(.bottom, 32)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.paper)
     }
@@ -39,7 +40,8 @@ struct PageColumn<Content: View>: View {
             content
         }
         .padding(.horizontal, Theme.margin)
-        .padding(.vertical, 32)
+        .padding(.top, 16)
+        .padding(.bottom, 32)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.paper)
     }

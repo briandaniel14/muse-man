@@ -52,19 +52,7 @@ struct CollectionSongs: View {
                 SectionTitle("Songs")
                 Spacer()
                 AddPopoverButton(title: "Add Songs") {
-                    SearchPicker(
-                        prompt: "Title or artist",
-                        emptyText: "Every Song is in this Collection",
-                        items: { search in
-                            library.songs(matching: search).filter { !songs.map(\.id).contains($0.id) }
-                        },
-                        choose: { song in
-                            try? library.addSong(song.id, to: collectionID)
-                        },
-                        label: { song in
-                            SongRow(song: song)
-                        },
-                    )
+                    AddSongsPicker(collectionID: collectionID)
                 }
             }
             .padding(.bottom, 4)
@@ -76,7 +64,7 @@ struct CollectionSongs: View {
             }
             ForEach(Array(songs.enumerated()), id: \.element.id) { index, song in
                 NavigationLink(value: song) {
-                    CollectionSongRow(song: song)
+                    SongRow(song: song)
                         .padding(.vertical, 12)
                         .contentShape(.rect)
                 }
@@ -138,32 +126,5 @@ struct CollectionHero: View {
         } artwork: { size in
             CoverGrid(songs: songs, size: size)
         }
-    }
-}
-
-struct CollectionSongRow: View {
-    @Environment(PracticeLibrary.self) private var library
-    let song: Song
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            SongRow(song: song)
-            let parts = library.parts(of: song.id)
-            if parts.isEmpty {
-                Text("No Parts")
-                    .font(Theme.caption)
-                    .foregroundStyle(Theme.fadedInk)
-            }
-            ForEach(parts) { part in
-                HStack(alignment: .firstTextBaseline) {
-                    Text(part.displayName)
-                    Spacer()
-                    Text(part.status.title)
-                }
-                .font(Theme.caption)
-                .foregroundStyle(Theme.fadedInk)
-            }
-        }
-        .padding(.bottom, 4)
     }
 }

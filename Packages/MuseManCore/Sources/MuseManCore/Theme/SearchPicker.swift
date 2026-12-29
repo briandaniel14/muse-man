@@ -17,22 +17,11 @@ struct SearchPicker<Item: Identifiable, Label: View>: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     ForEach(results) { item in
-                        Button {
+                        PickerRow {
                             choose(item)
                         } label: {
-                            HStack {
-                                label(item)
-                                Spacer()
-                                Image(systemName: "plus")
-                                    .foregroundStyle(Theme.accent)
-                            }
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 10)
-                            .contentShape(.rect)
+                            label(item)
                         }
-                        .buttonStyle(.plain)
-                        Hairline()
-                            .padding(.leading, 16)
                     }
                 }
             }
@@ -43,8 +32,60 @@ struct SearchPicker<Item: Identifiable, Label: View>: View {
                 }
             }
         }
-        .font(Theme.body)
-        .foregroundStyle(Theme.ink)
+        .pickerPopover()
+    }
+}
+
+struct PickerRow<Label: View>: View {
+    let action: () -> Void
+    @ViewBuilder let label: Label
+
+    var body: some View {
+        Button(action: action) {
+            HStack {
+                label
+                Spacer()
+                Image(systemName: "plus")
+                    .foregroundStyle(Theme.accent)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        Hairline()
+            .padding(.leading, 16)
+    }
+}
+
+struct PickerSectionTitle: View {
+    let title: String
+
+    var body: some View {
+        Text(title)
+            .font(Theme.caption)
+            .foregroundStyle(Theme.fadedInk)
+            .padding(.horizontal, 16)
+            .padding(.top, 12)
+            .padding(.bottom, 4)
+    }
+}
+
+struct PickerEmptyText: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .foregroundStyle(Theme.fadedInk)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+    }
+}
+
+extension View {
+    func pickerPopover() -> some View {
+        font(Theme.body)
+            .foregroundStyle(Theme.ink)
         #if os(macOS)
             .frame(width: 380, height: 440)
         #endif
